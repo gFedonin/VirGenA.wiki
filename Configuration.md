@@ -28,7 +28,7 @@ Paths to two fastq files with Illumina paired reads should be set in **"Data"** 
 
 * **"Delta"** is the threshold on the minimal distance between two references in the selected reference set. Default 0.05.
 
-* **"MaxNongreedyComponentNumber" is the maximal number of components _N_ for which ViRGA will try to find optimal reference set by full enumeration of all sets of size _N_ from the reference dictionary. If more components are detected, the greedy algorithm will be used to select references.
+* **"MaxNongreedyComponentNumber"** is the maximal number of components _N_ for which ViRGA will try to find optimal reference set by full enumeration of all sets of size _N_ from the reference dictionary. If more components are detected, the greedy algorithm will be used to select references.
 
 * **"MapperToMSA"** block cofigures read mapper which is used to quickly localize reads on multiple sequence alignment of reference sequences. To be localized on MSA k-mer based score of read is computed and corresponding p-value is compared with the thresold provided in **"pValue"** element. To convert k-mer scores in p-values ViRGA needs random model, which is generated with algorithm included in the distribution (see [Random model usage instructions]()). In **"RandomModelPath"** element the path to generated model should be provided.
 
