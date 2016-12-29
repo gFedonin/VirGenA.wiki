@@ -10,20 +10,22 @@ You can use ViRGA for full genome assembly or just to find optimal reference set
 
 #Assembly
 
-To run the assembler type java -cp "path to ViRGA.jar" RefBasedAssembler "path to config file". Configuration is explained [here](https://github.com/gFedonin/ViRGA/wiki/Configuration).
+To run the assembler type java -cp "path to ViRGA.jar" RefBasedAssembler "path to config file".  
+Configuration is explained [here](https://github.com/gFedonin/ViRGA/wiki/Configuration).
 
 If you need to process multiple files (several clinical samples) with same algorithm parameters you can use a convenience script:
-java -cp "path to ViRGA.jar" MassRefBasedAssembler [Options]
+java -cp "path to ViRGA.jar" MassRefBasedAssembler [Options]  
 For options explanation run it with no parameters.
 
 #Reference selection (genotyping)
 
 You can genotype your sample(s) by performing reference selection procedure with siutable MSA of reference set, containing sequences of different intraspecies genetic groups (genotypes, subtypes, clades, etc.).
 
-To run the reference selector type java -cp "path to ViRGA.jar" ReferenceFinder "path to config file". Configuration is explained [here](https://github.com/gFedonin/ViRGA/wiki/Configuration).
+To run the reference selector type java -cp "path to ViRGA.jar" ReferenceFinder "path to config file".  
+Configuration is explained [here](https://github.com/gFedonin/ViRGA/wiki/Configuration).
 
 If you need to process multiple files (several samples) with same algorithm parameters you can use a convenience script:
-java -cp "path to ViRGA.jar" MassReferenceFinder [Options]
+java -cp "path to ViRGA.jar" MassReferenceFinder [Options]  
 For options explanation run it with no parameters.
 
 #Random model creation
