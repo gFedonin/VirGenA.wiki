@@ -6,15 +6,15 @@ In **"OutPath"** element please set path to output directory. All resulting file
 
 **"Reference"** element contains path the reference sequence, which will be used in single reference mode, or as default reference in case no references are selected by reference selection module. Please provide path to the file with your reference sequence in fasta format. Reference can be fragmented.
 
-ViRGA is highly parallel. To use it in multithreaded fashion set **"ThreadNumber"** parameter to desired number of threads. Most time consuming part of computations is read mapping. Reads are mapped in parallel by given number of threads. Each thread maps **"BatchSize"** (default 1000) of reads and terminates. If there are more unmapped reads then new thread is created to map next batch.
+VirGenA is highly parallel. To use it in multithreaded fashion set **"ThreadNumber"** parameter to desired number of threads. Most time consuming part of computations is read mapping. Reads are mapped in parallel by given number of threads. Each thread maps **"BatchSize"** (default 1000) of reads and terminates. If there are more unmapped reads then new thread is created to map next batch.
 
 #Data description
 Paths to two fastq files with Illumina paired reads should be set in **"Data"** xml element of configuration file. You should also provide insertion length of your libriry in the **"InsertionLength"** element. This value will be used for read pair mapping to the reference sequence: mappings in which given reads are mapped father than **"InsertionLength"** from each other will not be considered valid. If you don't know the insertion length, you can set arbitrary large value.
 
 #Reference selection
-**"ReferenceSelector"** block corresponds to the reference selection module. You can switch it on and off setting **"Enabled"** element to true or false. In the last case, ViRGA will work in single reference mode, using provided reference sequence. Below all subelements of **"ReferenceSelector"** are described:
+**"ReferenceSelector"** block corresponds to the reference selection module. You can switch it on and off setting **"Enabled"** element to true or false. In the last case, VirGenA will work in single reference mode, using provided reference sequence. Below all subelements of **"ReferenceSelector"** are described:
 
-* **"UseMajor"** flag tells ViRGA if you wish it to use only the best selected reference (true) or all of them (false). In the last case, in general, you'll get multiple assembly sequences and multiple bam files.
+* **"UseMajor"** flag tells VirGenA if you wish it to use only the best selected reference (true) or all of them (false). In the last case, in general, you'll get multiple assembly sequences and multiple bam files.
 
 * **"ReferenceMSA"** element contains path to the reference dictionary, from which optimal subset of references will be selected. You should provide path to the multiple sequence alignment of your reference set in fasta format.
 
@@ -28,9 +28,9 @@ Paths to two fastq files with Illumina paired reads should be set in **"Data"** 
 
 * **"Delta"** is the threshold on the minimal distance between two references in the selected reference set. Default 0.05.
 
-* **"MaxNongreedyComponentNumber"** is the maximal number of components _N_ for which ViRGA will try to find optimal reference set by full enumeration of all sets of size _N_ from the reference dictionary. If more components are detected, the greedy algorithm will be used to select references.
+* **"MaxNongreedyComponentNumber"** is the maximal number of components _N_ for which VirGenA will try to find optimal reference set by full enumeration of all sets of size _N_ from the reference dictionary. If more components are detected, the greedy algorithm will be used to select references.
 
-* **"MapperToMSA"** block cofigures read mapper which is used to quickly localize reads on multiple sequence alignment of reference sequences. To be localized on MSA k-mer based score of read is computed and corresponding p-value is compared with the thresold provided in **"pValue"** element. To convert k-mer scores in p-values ViRGA needs random model, which is generated with algorithm included in the distribution (see [Random model usage instructions]()). In **"RandomModelPath"** element the path to generated model should be provided.
+* **"MapperToMSA"** block cofigures read mapper which is used to quickly localize reads on multiple sequence alignment of reference sequences. To be localized on MSA k-mer based score of read is computed and corresponding p-value is compared with the thresold provided in **"pValue"** element. To convert k-mer scores in p-values VirGenA needs random model, which is generated with algorithm included in the distribution (see [Random model usage instructions]()). In **"RandomModelPath"** element the path to generated model should be provided.
 
 * **"Graph"** block configurates overlap graph creation and path finding algorithms, which are used during reference selection process. **"MinReadNumber"** is the minimal number of reads needed to form new graph vertex. Increasing  this number will lead to decrease of sensitivity to low frequency admixtures in the sample. Lower values may lead to overprediction of low frequent components. Default is 5. **"VertexWeight"** is the weight assigned to each vertex used for path finding algorithm. Higher values may potentially lead to increase of sensitivity, but don't change it if don't understand the algorithm. Default is 10. **"SimilarityThreshold"** is the threshold used during vertex filtering process during graph creation. We recomend not to change it. Default is 0.5.
 
@@ -54,4 +54,4 @@ Read mapping contains two steps: localization and aligning. Localization is base
 
 #Postprocessing
 
-If multiple references are selected by ViRGA, when reference based assemblies are built, but before final bam files are generated, obtained references can be postprocessed to delete multiple copies of the same region in different assemblies. This stage is configured in the **"Postprocessor"** element. It can bу switched on and off with **"Enabled"** element. **"MinFragmentLength"** sets minimal length of similar fragments to be considered duplicates while **"MinIdentity"** sets minimal identity of these fragments. One of two fragments, which are long and similar enough, in different asseblies is deleted if corresponding fragments in references used for assembly have identity lower than **"MinIdentity"**.
+If multiple references are selected by VirGenA, when reference based assemblies are built, but before final bam files are generated, obtained references can be postprocessed to delete multiple copies of the same region in different assemblies. This stage is configured in the **"Postprocessor"** element. It can bу switched on and off with **"Enabled"** element. **"MinFragmentLength"** sets minimal length of similar fragments to be considered duplicates while **"MinIdentity"** sets minimal identity of these fragments. One of two fragments, which are long and similar enough, in different asseblies is deleted if corresponding fragments in references used for assembly have identity lower than **"MinIdentity"**.
