@@ -1,4 +1,4 @@
-To run ViRGA with test data download and unzip release files.  
+To run VirGenA with test data download and unzip release files.  
 
 on Windows:
 
@@ -6,7 +6,7 @@ You can set number of threads in config_test_win.xml by changing value of **Thre
 
 Using Windows command promt change dir to unzipped folder and type:
 
-**java -cp ./ViRGA.jar RefBasedAssembler config_test_win.xml**   
+**java -cp ./VirGenA.jar RefBasedAssembler config_test_win.xml**   
 
 on Linux:  
 
@@ -14,9 +14,9 @@ You can set number of threads in config_test_linux.xml by changing value of **Th
 
 Change permissions of ./tools/usearch8.1.1861_i86linux32 to make it executable. After that using shell change dir to unzipped folder and type:
 
-**java -cp ./ViRGA.jar RefBasedAssembler config_test_linux.xml**
+**java -cp ./VirGenA.jar RefBasedAssembler config_test_linux.xml**
 
-Tets data is an artificial mixture containing 100000 HIV reads of three different subtypes (01_AE, B and C) in equal proportions. ViRGA should detect these components and assemble genome-length consensus sequences for all components.
+Tets data is an artificial mixture containing 100000 HIV reads of three different subtypes (01_AE, B and C) in equal proportions. VirGenA should detect these components and assemble genome-length consensus sequences for all components.
 
 Results will be stored in ./res/ folder. Expected output is:  
 1. Files (fasta) with assemblies of three mixture components named after the selected references:
