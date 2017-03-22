@@ -8,7 +8,7 @@ Multi-fragment references are supported in single-reference mode.
 
 You can use VirGenA for full genome assembly or just to find optimal reference set for given fastq files with Illumina paired end reads. 
 
-#Assembly
+# Assembly
 
 To run the assembler type java -cp "path to VirGenA.jar" RefBasedAssembler "path to config file".  
 Configuration is explained [here](https://github.com/gFedonin/VirGenA/wiki/Configuration).
@@ -17,7 +17,7 @@ If you need to process multiple files (several clinical samples) with same algor
 java -cp "path to VirGenA.jar" MassRefBasedAssembler [Options]  
 For options explanation run it with no parameters.
 
-#Reference selection (genotyping)
+# Reference selection (genotyping)
 
 You can genotype your sample(s) by performing reference selection procedure with siutable MSA of reference set, containing sequences of different intraspecies genetic groups (genotypes, subtypes, clades, etc.).
 
@@ -28,7 +28,7 @@ If you need to process multiple files (several samples) with same algorithm para
 java -cp "path to VirGenA.jar" MassReferenceFinder [Options]  
 For options explanation run it with no parameters.
 
-#Random model creation
+# Random model creation
 Both for reference selection and reference based assembly you will need to provide random k-mer score model for read localization on given or selected referece sequence(s) and/or multiple sequence alignment (MSA) of multiple references (reference dictionary).
 
 Valid random models for HIV are provided in the distribution. You can generate your own models using RandomModelBuilder class of VirGenA.jar. Along with the path to your reference sequence (or MSA), you will need to set _k_ value, _order_ of Markov model and _hit ratio_, desired number of random reads to generate with Markov model, read length range and interpolation step. To estimate k-mer score distribution we need to generate many random reads of all possible lengths and compute k-mer scores. Since such computations are time consuming, linear interpolation is used: given number of reads are generated with minimal length then with mininmal length + step etc., up to maximal length.
