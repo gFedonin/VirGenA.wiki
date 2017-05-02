@@ -23,3 +23,16 @@ Results will be stored in ./res/ folder. Expected output is:
 01_AE.TH.90.CM240.U54771_assembly.fasta, B.FR.83.HXB2_LAI_IIIB_BRU.K03455_assembly.fasta, C.BW.96.96BW0502.AF110967_assembly.fasta   
 2. Sorted bam files with read alignments and corresponding index files (bai): 'reference_name'_mapped_reads.bam and 'reference_name'_mapped_reads.bai  
 3. Log file.
+
+# How to run SSPACE scaffolder on the resulting assembly
+
+1) Download https://github.com/nsoranzo/sspace_basic
+2) Download https://github.com/gFedonin/VirGenA/blob/master/bin/GenerateTabFile.class and place it in the release directory.
+3) Run from the release directory:
+**java -cp ./VirGenA.jar:. GenerateTabFile -in ./res/ -out ./res/sspace/ -c ./config_test_linux.xml**
+4) Run SSPACE:
+**perl pathToSSPACE/SSPACE_Basic_v2.0.pl -l ./res/sspace/res.lib -s ./res/sspace/res_contigs.fasta -x 0**
+
+Expected output:
+
+All SSPACE output will be in the current directory, including standard_output.final.scaffolds.fasta, which contains resulting scaffolds. In this particular case SSPACE does not join contigs to scaffolds, printing all 4 initial contigs with new names. 
