@@ -42,7 +42,7 @@ See our paper to understand k-mer score computation algorithm or use default val
 
 # Scaffolding using SSPACE
 
-To run SSPACE on some VieGenA assembly you need:
+To run SSPACE on some VirGenA assembly you need:
 1) download https://github.com/nsoranzo/sspace_basic
 2) download https://github.com/gFedonin/VirGenA/blob/master/bin/GenerateTabFile.class and place it in the directory with VirGenA.jar
 3) run "java -cp ./VirGenA.jar:. GenerateTabFile" and follow the usage instructions. You'll need to provide path to VirGenA assembly folder and path the valid VirGenA config file. In the output folder you should expect 3 files: a TAB file, a LIB file containing absolute path to the TAB file and a FASTA file with all contigs produced by VirGenA having name ending with "_contig.fasta".
