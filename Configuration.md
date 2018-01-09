@@ -8,10 +8,10 @@ In **"OutPath"** element please set path to output directory. All resulting file
 
 VirGenA is highly parallel. To use it in multithreaded fashion set **"ThreadNumber"** parameter to desired number of threads. Most time consuming part of computations is read mapping. Reads are mapped in parallel by given number of threads. Each thread maps **"BatchSize"** (default 1000) of reads and terminates. If there are more unmapped reads then new thread is created to map next batch.
 
-#Data description
+## Data description
 Paths to two fastq files with Illumina paired reads should be set in **"Data"** xml element of configuration file. You should also provide insertion length of your libriry in the **"InsertionLength"** element. This value will be used for read pair mapping to the reference sequence: mappings in which given reads are mapped father than **"InsertionLength"** from each other will not be considered valid. If you don't know the insertion length, you can set arbitrary large value.
 
-#Reference selection
+## Reference selection
 **"ReferenceSelector"** block corresponds to the reference selection module. You can switch it on and off setting **"Enabled"** element to true or false. In the last case, VirGenA will work in single reference mode, using provided reference sequence. Below all subelements of **"ReferenceSelector"** are described:
 
 * **"UseMajor"** flag tells VirGenA if you wish it to use only the best selected reference (true) or all of them (false). In the last case, in general, you'll get multiple assembly sequences and multiple bam files.
@@ -34,12 +34,12 @@ Paths to two fastq files with Illumina paired reads should be set in **"Data"** 
 
 * **"Graph"** block configurates overlap graph creation and path finding algorithms, which are used during reference selection process. **"MinReadNumber"** is the minimal number of reads needed to form new graph vertex. Increasing  this number will lead to decrease of sensitivity to low frequency admixtures in the sample. Lower values may lead to overprediction of low frequent components. Default is 5. **"VertexWeight"** is the weight assigned to each vertex used for path finding algorithm. Higher values may potentially lead to increase of sensitivity, but don't change it if don't understand the algorithm. Default is 10. **"SimilarityThreshold"** is the threshold used during vertex filtering process during graph creation. We recomend not to change it. Default is 0.5.
 
-#Mapping of reads to the reference sequence
+## Mapping of reads to the reference sequence
 **"Mapper"** element describes read mapping algorithm used to presicely align reads to given reference. This happends in different parts of assembly process: during feature selection for creating of small contigs from clustered reads, during genome wide consensus building with selected refrence, during reassembly of highly variable regions and for final bam file building. 
 
 Read mapping contains two steps: localization and aligning. Localization is based on computation of k-mer scores, converting it to p-values using random model and compairing obtained p-values with threshold. Path to random model and the threshold are set in **"RandomModelPath"** and **"pValue"** respectively. Aligning is performed by Smith-Waterman algorithm with linear gaps. Parameters of the alignment algorithm are set in corresponding elements of **"Aligner"** block.
 
-#Consensus sequence building
+## Consensus sequence building
 **"ConsensusBuilder"** block configures algorithm of consensus creation, two iteration of which take place with each selected reference right after references are selected or with user provided reference in single reference mode. Below all subelements of **"ConsensusBuilder"** are described:
 
 * **"IdentityThreshold"** is the threshold on average identity of mapped reads. Consensus regions having average identity lower than the threshold are marked as "having bad alignment quality". Such regions a futher reassembled by greedy algorithm. Default 0.9.
@@ -52,6 +52,6 @@ Read mapping contains two steps: localization and aligning. Localization is base
 
 * **"Reassembler"** block configures greedy reassembling algorithm used for regions having bad alignment quality. Only reads having length greater or equal to **"MinReadLength"** are used to _de novo_ assemble these regions. During assembly reads are mapped to anchor sequences flanking the region. Only reads having identity **"IdentityThreshold"** (default 0.9) or greater are used to greedily grow anchor sequences. When **"MinTerminationReadsNumber"** (default 1) reads mapped to both anchors simultaneously are found, the proportion of active read pairs localized to the region and having only one read mapped yet to the total number of active read pairs is computed. The process terminates if this proportion is less than **"PairReadTerminationThreshold"** (default 0.1) and the most frequent insert sequence from terminating reads is contained in at least **"MinTerminatingSequenceCoverage"** (default 0) terminating reads. We recomend not change defaults.
 
-#Postprocessing
+## Postprocessing
 
 If multiple references are selected by VirGenA, when reference based assemblies are built, but before final bam files are generated, obtained references can be postprocessed to delete multiple copies of the same region in different assemblies. This stage is configured in the **"Postprocessor"** element. It can bу switched on and off with **"Enabled"** element. **"MinFragmentLength"** sets minimal length of similar fragments to be considered duplicates while **"MinIdentity"** sets minimal identity of these fragments. One of two fragments, which are long and similar enough, in different asseblies is deleted if corresponding fragments in references used for assembly have identity lower than **"MinIdentity"**.
