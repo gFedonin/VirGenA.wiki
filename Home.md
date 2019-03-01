@@ -38,7 +38,7 @@ You can use VirGenA's internal read mapper to map your short reads to given refe
 
 java -jar "path to VirGenA.jar" map
 
-and follow the instructions.
+and follow the instructions. Configuration is explained [here](https://github.com/gFedonin/VirGenA/wiki/Configuration).
 
 # Scaffolding using SSPACE
 
