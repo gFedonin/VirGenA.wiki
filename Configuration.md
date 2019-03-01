@@ -18,9 +18,9 @@ Paths to two fastq files with Illumina paired reads should be set in **"Data"** 
 
 * **"ReferenceMSA"** element contains path to the reference dictionary, from which optimal subset of references will be selected. You should provide path to the multiple sequence alignment of your reference set in fasta format.
 
-* **"PathToUsearch"** should contain valid path to _Usearch_ binary.
+* **"PathToVsearch"** should contain valid path to _Vsearch_ binary.
 
-* **"UclustIdentity"** is the threshold used for read clusterization by _Usearch_. We recomend not to change it. Default 0.95.
+* **"UclustIdentity"** is the threshold used for read clusterization by _Vsearch_. We recomend not to change it. Default 0.95.
 
 * **"MinReadLength"** is the threshold on the length of reads used for reference selection. Shorter reads will be ignored. Default 50.
 
@@ -30,14 +30,14 @@ Paths to two fastq files with Illumina paired reads should be set in **"Data"** 
 
 * **"MaxNongreedyComponentNumber"** is the maximal number of components _N_ for which VirGenA will try to find optimal reference set by full enumeration of all sets of size _N_ from the reference dictionary. If more components are detected, the greedy algorithm will be used to select references.
 
-* **"MapperToMSA"** block cofigures read mapper which is used to quickly localize reads on multiple sequence alignment of reference sequences. To be localized on MSA k-mer based score of read is computed and corresponding p-value is compared with the thresold provided in **"pValue"** element. To convert k-mer scores in p-values VirGenA needs random model, which is generated with algorithm included in the distribution (see [Random model usage instructions]()). In **"RandomModelPath"** element the path to generated model should be provided.
+* **"MapperToMSA"** block cofigures read mapper which is used to quickly localize reads on multiple sequence alignment of reference sequences. To be localized on MSA k-mer based score of read is computed and corresponding p-value is compared with the thresold provided in **"pValue"** element. Here you need to provide **"K"** and **"IndelToleranceThreshold"**, which controls the relative length of indels allowed during the alignment. To convert k-mer scores to p-values VirGenA needs random model, which is generated every time you run VirGenA. You need to provide the model parameters in **"RandomModelParameters"** element: **"Order"** is the model's order, **"ReadNum"** is the number of reads to generate for the model (you need more than 1/**"pValue"**). Random reads with length starting from minimal read length in given fastq files and up to maximal read length will be generated with the increment equalt to **"Step"**.
 
 * **"Graph"** block configurates overlap graph creation and path finding algorithms, which are used during reference selection process. **"MinReadNumber"** is the minimal number of reads needed to form new graph vertex. Increasing  this number will lead to decrease of sensitivity to low frequency admixtures in the sample. Lower values may lead to overprediction of low frequent components. Default is 5. **"VertexWeight"** is the weight assigned to each vertex used for path finding algorithm. Higher values may potentially lead to increase of sensitivity, but don't change it if don't understand the algorithm. Default is 10. **"SimilarityThreshold"** is the threshold used during vertex filtering process during graph creation. We recomend not to change it. Default is 0.5.
 
 ## Mapping of reads to the reference sequence
 **"Mapper"** element describes read mapping algorithm used to presicely align reads to given reference. This happends in different parts of assembly process: during feature selection for creating of small contigs from clustered reads, during genome wide consensus building with selected refrence, during reassembly of highly variable regions and for final bam file building. 
 
-Read mapping contains two steps: localization and aligning. Localization is based on computation of k-mer scores, converting it to p-values using random model and compairing obtained p-values with threshold. Path to random model and the threshold are set in **"RandomModelPath"** and **"pValue"** respectively. Aligning is performed by Smith-Waterman algorithm with linear gaps. Parameters of the alignment algorithm are set in corresponding elements of **"Aligner"** block.
+Read mapping contains two steps: localization and aligning. Localization is based on computation of k-mer scores, converting it to p-values using random model and compairing obtained p-values with threshold. Localization paramenters have the same meaning as in **"MapperToMSA"** block. Aligning is performed by Smith-Waterman algorithm with linear gaps. Parameters of the alignment algorithm are set in corresponding elements of **"Aligner"** block.
 
 ## Consensus sequence building
 **"ConsensusBuilder"** block configures algorithm of consensus creation, two iteration of which take place with each selected reference right after references are selected or with user provided reference in single reference mode. Below all subelements of **"ConsensusBuilder"** are described:
@@ -46,7 +46,7 @@ Read mapping contains two steps: localization and aligning. Localization is base
 
 * **"CoverageThreshold"** is the minimal number or reads which should cover consensus position. Regions with lower coverage are also marked as "having bad alignment quality" and reassembled. Default is zero. Increasing this parameter will make consensus positions more relible, but may lead to loosing some low covered regions and short (about read length) highly covered regions flanked by low covered regions. This in turn may lead to breaking longer contigs to smaller ones.
 
-* **"MinTerminationReadsNumber"** is the minimal number of reads meeting reassembling algorithm termination conditions which should be fuond on current iteration of reasssembling algorithm to treminate it. Default 1. We recomend not to change it.
+* **"MinTerminationReadsNumber"** is the minimal number of reads meeting reassembling algorithm termination conditions which should be found on current iteration of reasssembling algorithm to treminate it. Default 1. We recomend not to change it.
 
 * **"MinIntersectionLength"** is used only in case when not enough reads were found which meet reassembling algorithm termination conditions. In this case greedely constructed sequences from both sides of the cut are aligned to each other (see supplimentary material for the paper). This value is the minimal length of the sequences covered by the alignment. Default 10.
 
@@ -54,4 +54,4 @@ Read mapping contains two steps: localization and aligning. Localization is base
 
 ## Postprocessing
 
-If multiple references are selected by VirGenA, when reference based assemblies are built, but before final bam files are generated, obtained references can be postprocessed to delete multiple copies of the same region in different assemblies. This stage is configured in the **"Postprocessor"** element. It can bу switched on and off with **"Enabled"** element. **"MinFragmentLength"** sets minimal length of similar fragments to be considered duplicates while **"MinIdentity"** sets minimal identity of these fragments. One of two fragments, which are long and similar enough, in different asseblies is deleted if corresponding fragments in references used for assembly have identity lower than **"MinIdentity"**.
+If multiple references are selected by VirGenA, when reference based assemblies are built, but before final bam files are generated, obtained references can be postprocessed to delete multiple copies of the same region in different assemblies. This stage is configured in the **"Postprocessor"** element. It can be switched on and off with **"Enabled"** element. **"MinFragmentLength"** sets minimal length of similar fragments to be considered duplicates while **"MinIdentity"** and **"MinFragmentCoverage"** sets minimal blast identity and coverage of these fragments. One of two fragments, which are long and similar enough, in different assemblies is deleted if corresponding fragments in references used for assembly have identity lower than **"MinIdentity"** to each other.
